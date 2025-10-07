@@ -1,0 +1,11 @@
+# Ignorar la carpeta de configuración de Visual Studio Code
+.vscode/
+
+# Ignorar archivos de sistema generados por Windows
+Thumbs.db
+desktop.ini
+
+# Ignorar archivos de registro, temporales o de respaldo
+*.log
+*.tmp
+*.bak

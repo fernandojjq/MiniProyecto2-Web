@@ -1,0 +1,174 @@
+/* --- ESTILOS GENERALES CON FONDO VERDE --- */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+    color: #E0E0E0; /* Texto principal de color gris claro para legibilidad */
+    line-height: 1.6;
+    margin: 0;
+    padding: 20px;
+    
+    /* --- CONFIGURACIÓN DEL FONDO --- */
+    background-image: url('../imagenes/fondo_verde.jpg');
+    background-size: cover; /* Asegura que la imagen cubra todo el fondo */
+    background-position: center center; /* Centra la imagen */
+    background-attachment: fixed; /* Mantiene la imagen estática al hacer scroll */
+    background-color: #0a2e15; /* Un color de respaldo por si la imagen no carga */
+}
+
+.container {
+    max-width: 960px;
+    margin: auto;
+    /* Fondo oscuro semi-transparente para que el texto resalte */
+    background: rgba(10, 25, 15, 0.85);
+    backdrop-filter: blur(8px); /* Efecto de desenfoque para el fondo (navegadores modernos) */
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+header {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    padding-bottom: 15px;
+    margin-bottom: 25px;
+    text-align: center; /* Centramos el título */
+}
+
+header h1, h2 {
+    color: #FFFFFF; /* Títulos principales en blanco puro */
+    text-shadow: 0px 2px 4px rgba(0,0,0,0.5); /* Sombra para que el texto resalte */
+}
+
+nav a {
+    display: inline-block;
+    margin-bottom: 20px;
+    text-decoration: none;
+    background-color: #2E7D32; /* Verde oscuro para el botón */
+    color: white;
+    padding: 10px 20px;
+    border-radius: 8px;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+nav a:hover {
+    background-color: #388E3C; /* Verde un poco más claro al pasar el mouse */
+    transform: scale(1.05);
+}
+
+footer {
+    text-align: center;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    font-size: 0.9em;
+    color: #BDBDBD; /* Color gris claro para el texto del footer */
+}
+
+/* --- ESTILOS PARA FORMULARIOS Y RESULTADOS --- */
+input[type="text"], input[type="number"], input[type="date"] {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    border: 1px solid #4CAF50;
+    background-color: rgba(0,0,0,0.3);
+    color: #FFFFFF;
+    box-sizing: border-box;
+}
+
+input[type="submit"] {
+    display: block;
+    width: auto;
+    padding: 12px 25px;
+    background-color: #4CAF50; /* Verde brillante para acciones */
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1em;
+    transition: background-color 0.2s ease;
+}
+
+input[type="submit"]:hover {
+    background-color: #66BB6A;
+}
+
+.resultado {
+    background-color: rgba(0,0,0,0.2);
+    padding: 20px;
+    border-left: 5px solid #81C784; /* Borde con un verde claro de acento */
+    border-radius: 8px;
+    margin-top: 25px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th, td {
+    border: 1px solid #2E7D32;
+    padding: 12px;
+    text-align: left;
+}
+
+th {
+    background-color: #1B5E20; /* Verde muy oscuro para cabeceras de tabla */
+    color: white;
+}
+
+.error {
+    color: #FFCDD2;
+    background-color: #C62828;
+    padding: 10px;
+    border-radius: 8px;
+    border-left: 5px solid #B71C1C;
+}
+
+/* --- ESTILOS PARA LA CUADRÍCULA DEL MENÚ (INDEX.PHP) --- */
+.problema-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    grid-auto-rows: 1fr;
+    gap: 25px;
+    padding: 0;
+    list-style: none;
+}
+
+.problema-grid li {
+    display: flex;
+}
+
+.problema-grid li a {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.05); /* Tarjeta muy sutil y transparente */
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    text-decoration: none;
+    color: #E0E0E0;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.problema-grid li a:hover {
+    transform: translateY(-5px);
+    background-color: rgba(255, 255, 255, 0.1); /* La tarjeta se ilumina un poco */
+}
+
+.problema-grid h3 {
+    margin-top: 0;
+    margin-bottom: 10px;
+    color: #A5D6A7; /* Título de la tarjeta en verde claro */
+    font-size: 1.3em;
+}
+
+.problema-grid p {
+    font-size: 0.95em;
+    color: #CFD8DC; /* Texto de la tarjeta en gris azulado claro */
+    margin-bottom: 0;
+    line-height: 1.5;
+    flex-grow: 1;
+    overflow-wrap: break-word;
+}
