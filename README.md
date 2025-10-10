@@ -17,7 +17,7 @@ Este repositorio contiene la solución completa para el Mini Proyecto #2 de la m
 
 ---
 
-### 🚀 Tecnologías Utilizadas
+### Tecnologías Utilizadas
 *   **Backend:** PHP
 *   **Frontend:** HTML5 y CSS3
 *   **Servidor Local:** WampServer
