@@ -4,6 +4,9 @@ $titulo_pagina = 'Problema 7 - Datos Estadísticos';
 $titulo_problema = 'Calculadora de Datos Estadísticos';
 include '../includes/header.php';
 
+// Importar la clase Utilidades para los cálculos estadísticos
+require_once '../clases/Utilidades.php';
+
 // Inicialización de variables principales
 $paso = 1;                // Control del paso actual del formulario
 $cantidad_notas = 0;      // Almacena cantidad de notas a procesar
@@ -23,7 +26,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     elseif (isset($_POST['notas'])) {
         $paso = 3;
         $notas_input = $_POST['notas'];
-        // Sanitizar y validar cada nota ingresada
+        
+        // Validar y filtrar cada nota ingresada
         foreach ($notas_input as $nota) {
             $nota_filtrada = filter_var($nota, FILTER_VALIDATE_FLOAT);
             if ($nota_filtrada !== false) {
@@ -31,29 +35,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
         }
 
+        // Si hay notas válidas, calcular estadísticas
         if (count($notas) > 0) {
-            // Realizar cálculos estadísticos básicos
-            $suma = array_sum($notas);
-            $cantidad = count($notas);
-            $promedio = $suma / $cantidad;
-            $minima = min($notas);
-            $maxima = max($notas);
-
-            // Cálculo de la desviación estándar
-            $sumatoria_diferencias = 0;
-            foreach ($notas as $nota) {
-                $sumatoria_diferencias += pow($nota - $promedio, 2);
-            }
-            // Si hay más de una nota, calcular desviación estándar, sino devolver 0
-            $desviacion_estandar = ($cantidad > 1) ? sqrt($sumatoria_diferencias / ($cantidad - 1)) : 0;
-            
-            // Almacenar todos los resultados calculados
-            $resultados = [
-                'Promedio' => $promedio,
-                'Desviación Estándar' => $desviacion_estandar,
-                'Nota Mínima' => $minima,
-                'Nota Máxima' => $maxima,
-            ];
+            // Reutilización del método de cálculo estadístico
+            // La lógica está centralizada en la clase Utilidades
+            $resultados = Utilidades::calcularEstadisticas($notas);
         }
     }
 }

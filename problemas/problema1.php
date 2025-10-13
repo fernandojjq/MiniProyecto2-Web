@@ -2,53 +2,36 @@
 // Definición de variables para el título de la página y el problema
 $titulo_pagina = 'Problema 1 - Estadísticas';
 $titulo_problema = 'Estadísticas de 5 Números Positivos';
-// Inclusión del encabezado común
 include '../includes/header.php';
 
-// Array para almacenar los resultados de los cálculos estadísticos
-$resultados = [];
+// Importar la clase Utilidades que contiene la lógica de cálculo estadístico
+require_once '../clases/Utilidades.php';
+
+// Inicialización de variables
+$resultados = [];    // Array para almacenar los resultados estadísticos
+$error = '';        // Variable para almacenar mensajes de error
 
 // Verificar si el formulario ha sido enviado mediante POST
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    // Recolectar y sanitizar los números ingresados por el usuario
-    $numeros_input = $_POST['numeros'];
-    $numeros = [];
-    // Iterar sobre cada número ingresado para validarlo
+    $numeros_input = $_POST['numeros'];    // Obtener array de números del formulario
+    $numeros = [];                         // Array para números validados
+    
+    // Validar cada número ingresado
     foreach ($numeros_input as $num) {
-        // Validar que sea un número flotante y sea positivo
+        // Filtrar y validar que sea un número flotante positivo
         $num_filtrado = filter_var($num, FILTER_VALIDATE_FLOAT);
         if ($num_filtrado !== false && $num_filtrado >= 0) {
-            $numeros[] = $num_filtrado;
+            $numeros[] = $num_filtrado;    // Agregar número válido al array
         }
     }
 
     // Verificar que se hayan ingresado exactamente 5 números válidos
     if (count($numeros) === 5) {
-        // Realizar cálculos estadísticos básicos
-        $suma = array_sum($numeros);
-        $cantidad = count($numeros);
-        $media = $suma / $cantidad;
-        $min = min($numeros);
-        $max = max($numeros);
-
-        // Cálculo de la desviación estándar
-        $sumatoria_diferencias = 0;
-        foreach ($numeros as $numero) {
-            // Sumar los cuadrados de las diferencias respecto a la media
-            $sumatoria_diferencias += pow($numero - $media, 2);
-        }
-        // Calcular la desviación estándar usando la fórmula σ = √(Σ(x-μ)²/(n-1))
-        $desviacion_estandar = sqrt($sumatoria_diferencias / ($cantidad - 1));
-
-        // Almacenar todos los resultados en un array asociativo
-        $resultados = [
-            'Media' => $media,
-            'Desviación Estándar' => $desviacion_estandar,
-            'Número Mínimo' => $min,
-            'Número Máximo' => $max,
-        ];
+        // Llamar al método estático de la clase Utilidades para calcular estadísticas
+        // Este método centraliza la lógica de cálculo para su reutilización
+        $resultados = Utilidades::calcularEstadisticas($numeros);
     } else {
-        // Mensaje de error si no se proporcionaron 5 números válidos
+        // Mostrar error si no se proporcionaron 5 números válidos
         $error = "Por favor, ingrese 5 números positivos válidos.";
     }
 }
@@ -76,14 +59,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <h3>Resultados:</h3>
         <ul>
             <?php foreach ($resultados as $clave => $valor): ?>
-                <!-- Mostrar cada resultado con 2 decimales usando number_format -->
+                <!-- Mostrar cada resultado estadístico con 2 decimales -->
                 <li><strong><?php echo htmlspecialchars($clave); ?>:</strong> <?php echo number_format($valor, 2); ?></li>
             <?php endforeach; ?>
         </ul>
     </div>
 <?php endif; ?>
 
-<?php 
-// Inclusión del pie de página común
-include '../includes/footer.php'; 
-?>
+<?php include '../includes/footer.php'; ?>

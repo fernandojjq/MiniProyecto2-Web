@@ -5,6 +5,7 @@
  * 
  * Esta clase funciona como una "caja de herramientas" con funciones
  * estáticas que se pueden usar en cualquier parte del proyecto.
+ * Centraliza la lógica reutilizable para mantener el código limpio y mantenible.
  */
 class Utilidades {
 
@@ -42,5 +43,44 @@ class Utilidades {
      */
     public static function formatearMoneda($monto) {
         return '$' . number_format($monto, 2);
+    }
+
+    /**
+     * Calcula un conjunto de estadísticas básicas para un arreglo de números.
+     * Este método centraliza la lógica que antes estaba duplicada
+     * en los problemas 1 y 7, promoviendo la reutilización de código.
+     *
+     * @param array $numeros Un arreglo de números (enteros o flotantes).
+     * @return array Un arreglo asociativo con la media, desviación estándar, min y max.
+     */
+    public static function calcularEstadisticas(array $numeros) {
+        // Verificación de seguridad: si el arreglo está vacío, no se puede calcular nada.
+        if (empty($numeros)) {
+            return [];
+        }
+
+        $cantidad = count($numeros);
+        $suma = array_sum($numeros);
+        $media = $suma / $cantidad;
+        
+        $min = min($numeros);
+        $max = max($numeros);
+
+        // Cálculo de la desviación estándar
+        $sumatoria_diferencias = 0;
+        foreach ($numeros as $numero) {
+            $sumatoria_diferencias += pow($numero - $media, 2);
+        }
+        
+        // Se evita la división por cero si solo hay un número
+        $desviacion_estandar = ($cantidad > 1) ? sqrt($sumatoria_diferencias / ($cantidad - 1)) : 0;
+
+        // Devolvemos todos los resultados en un único arreglo asociativo
+        return [
+            'Media' => $media,
+            'Desviación Estándar' => $desviacion_estandar,
+            'Mínimo' => $min,
+            'Máximo' => $max,
+        ];
     }
 }
